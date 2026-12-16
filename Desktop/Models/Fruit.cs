@@ -1,6 +1,8 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+
 namespace Desktop.Models;
 
-public sealed class Fruit {
+public partial class Fruit : ObservableObject {
     public int Id_Fruta { get; set; }
     public string Nombre_Fruta { get; set; } = string.Empty;
     public int Existencias { get; set; }
@@ -8,5 +10,6 @@ public sealed class Fruit {
     public bool Suspendido { get; set; }
     
     // VARIABLE QUE EXPONE EL CAMPO CANTIDAD EN LA VENTA Y COMPRA DE FRUTAS
-    public int Cantidad { get; set; }
+
+    [ObservableProperty] public int _cantidad;
 }
