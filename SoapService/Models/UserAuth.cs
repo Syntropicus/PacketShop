@@ -1,4 +1,4 @@
-﻿namespace Desktop.Models;
+﻿namespace SoapService.Models;
 
 public sealed record UserAuth(
     int IdUsuario,

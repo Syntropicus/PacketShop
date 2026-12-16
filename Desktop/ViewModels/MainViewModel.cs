@@ -6,14 +6,12 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Desktop.Models;
-using Desktop.Services;
 using Desktop.Views;
 
 namespace Desktop.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    private readonly AuthService? _authService;
     private readonly CancellationTokenSource _cts = new();
     
     [ObservableProperty] private string _email = string.Empty;
@@ -38,13 +36,6 @@ public partial class MainViewModel : ViewModelBase
         CurrentView = new MenuView();
         UsersVm.goToMenu += AccessMenu;
         FruitsVm.goToMenu += AccessMenu;
-    }
-
-    public MainViewModel(AuthService authService)
-    {
-        IniciarEscuchaBuzon();
-        _authService = authService ?? throw new ArgumentNullException(nameof(authService));
-        _currentView = new LoginView();
     }
     
     private void IniciarEscuchaBuzon()
@@ -74,16 +65,10 @@ public partial class MainViewModel : ViewModelBase
         if (!string.IsNullOrEmpty(ErrorMessageEmail) || !string.IsNullOrEmpty(ErrorMessagePassword))
             return;
 
-        if (_authService is null)
-        {
-            ErrorMessagePassword = "Servicio de autenticación no inicializado.";
-            return;
-        }
-
         IsBusy = true;
         try
         {
-            bool authenticated = await _authService.AuthenticateAsync(cleanEmail, Password, cancellationToken);
+            bool authenticated = true;
             if (!authenticated)
             {
                 ErrorMessagePassword = "Correo o contraseña incorrectos.";

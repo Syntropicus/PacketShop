@@ -1,29 +1,66 @@
-﻿using CoreWCF;
-using Microsoft.Data.SqlClient;
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+using SoapService.Models;
+using SoapService.Contracts;
+using SoapService.Data;
+using SoapService.Services;
 
 namespace SoapService;
 
-public class QueryService : IQueryService {
-    
-    public static string ConnectionString =>
-        "Example";
-    
-    private static string LoginQuery => "SELECT * FROM Usuarios WHERE Correo = {email} AND Contraseña = {password} ";
-    
-    public bool LoginHandler(string email, string password)
+public sealed class QueryService(UserRepository userRepository) : IQueryService
+{
+    private readonly UserRepository _userRepository = userRepository
+                                                      ?? throw new ArgumentNullException(nameof(userRepository));
+
+    public async Task<LoginResult> LoginAsync(string email, string password)
     {
-        SqlConnection connection = new SqlConnection(ConnectionString);
-        connection.Open();
-        
-        SqlCommand query = new SqlCommand(LoginQuery, connection);
-        
-        SqlDataReader reader = query.ExecuteReader();
-        
-        if (!reader.HasRows) { return false; }
-        
-        reader.Close();
-        connection.Close();
-        
-        return true;
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
+        {
+            return new LoginResult
+            {
+                IsAuthenticated = false,
+                Message = "Debes ingresar correo y contraseña."
+            };
+        }
+
+        UserAuth? user = await _userRepository.GetByEmailAsync(email.Trim(), CancellationToken.None);
+        if (user is null)
+        {
+            return new LoginResult
+            {
+                IsAuthenticated = false,
+                Message = "Correo o contraseña incorrectos."
+            };
+        }
+
+        if (user.IsSuspended)
+        {
+            return new LoginResult
+            {
+                IsAuthenticated = false,
+                Message = "La cuenta está suspendida."
+            };
+        }
+
+        bool validPassword = PasswordVerifier.VerifyPassword(password, user.PasswordHash);
+        if (!validPassword)
+        {
+            return new LoginResult
+            {
+                IsAuthenticated = false,
+                Message = "Correo o contraseña incorrectos."
+            };
+        }
+
+        return new LoginResult
+        {
+            IsAuthenticated = true,
+            Message = "Inicio de sesión exitoso.",
+            UserId = user.IdUsuario,
+            Email = user.Email,
+            Username = user.Username,
+            IsAdmin = user.IsAdmin
+        };
     }
 }

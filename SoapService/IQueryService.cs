@@ -1,10 +1,12 @@
-﻿using System.Runtime.Serialization;
-using System.ServiceModel;
-namespace CoreWCF;
+﻿using System.Threading.Tasks;
+using CoreWCF;
+using SoapService.Contracts;
+
+namespace SoapService;
 
 [ServiceContract]
-public interface IQueryService {
+public interface IQueryService
+{
     [OperationContract]
-    bool LoginHandler(string email, string password);
-    
+    Task<LoginResult> LoginAsync(string email, string password);
 }

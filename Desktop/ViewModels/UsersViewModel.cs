@@ -5,9 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Desktop.Data;
 using Desktop.Models;
-using Desktop.Services;
 using Desktop.ViewModels;
 using Desktop.Views;
 
