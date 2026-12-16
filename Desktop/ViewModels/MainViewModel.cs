@@ -37,6 +37,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     private string _draftMail;
     
+    public UsersViewModel UsersVm { get; } = new();
     public ObservableCollection<User> UsersList { get; } = new();
     public ObservableCollection<Fruit> FruitsList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
@@ -114,7 +115,7 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void AccessUsers() => CurrentView = new UserAdminView();
+    private void AccessUsers() => CurrentView = new UsersAdminView{ DataContext = UsersVm };
 
     [RelayCommand]
     private void AccessTransactions() => CurrentView = new TransactionsView();

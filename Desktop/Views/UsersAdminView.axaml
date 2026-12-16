@@ -1,0 +1,84 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Desktop.ViewModels"
+             x:Class="Desktop.Views.UsersAdminView"
+             x:DataType="vm:UsersViewModel">
+  <Grid RowDefinitions="*,Auto" Margin="16" RowSpacing="14">
+
+    <!-- Tabla de usuarios -->
+    <DataGrid Grid.Row="0"
+              ItemsSource="{Binding UsersList}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All">
+      <DataGrid.Styles>
+        <!-- Ejemplo de cómo cambiarle los colores al encabezado de la tabla -->
+        <Style Selector="DataGridColumnHeader">
+          <Setter Property="Background" Value="{StaticResource Rojo}" />
+          <Setter Property="Foreground" Value="{StaticResource RojoPastel}" />
+          <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
+        <Style Selector="DataGridCell">
+          <Setter Property="Foreground" Value="{StaticResource Blanco}" />
+        </Style>
+      </DataGrid.Styles>
+      
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Usuario" Binding="{Binding Usuario}" Width="*" />
+        <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="1.5*" />
+        <DataGridTextColumn Header="Suspendido" Binding="{Binding Suspendido}" Width="Auto" />
+
+        <!-- Columna de botones Modificar e Inhabilitar -->
+        <DataGridTemplateColumn Header="Acciones" Width="Auto">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="6" Margin="4,0">
+                <Button Content="Modificar"
+                        Command="{Binding $parent[DataGrid].((vm:UsersViewModel)DataContext).SwitchModificarCommand}"
+                        CommandParameter="{Binding}" />
+                <Button Content="Inhabilitar"
+                        Command="{Binding $parent[DataGrid].((vm:UsersViewModel)DataContext).InhabilitarUsuarioCommand}"
+                        CommandParameter="{Binding}" />
+              </StackPanel>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Formulario inferior para añadir nuevo usuario -->
+    <Border Grid.Row="1" Padding="12" CornerRadius="6" BorderThickness="1">
+      <StackPanel Spacing="10">
+        <TextBlock Text="Nuevo usuario" FontWeight="Bold" 
+                   IsVisible="{Binding !IsEditing}"/>
+        <TextBlock Text="Modificar usuario" FontWeight="Bold" 
+                   IsVisible="{Binding IsEditing}"/>
+        
+        <UniformGrid Columns="3" Rows="1" ColumnSpacing="8">
+          <TextBox Watermark="Nombre de Usuario" Text="{Binding NombreHolder}" />
+          <TextBox Watermark="Correo electrónico" Text="{Binding CorreoHolder}" />
+          <TextBox Watermark="Password" Text="{Binding PasswordHolder}" />
+        </UniformGrid>
+
+        <Button Content="Añadir usuario"
+                HorizontalAlignment="Right"
+                Command="{Binding AñadirUsuarioCommand}"
+                IsEnabled="{Binding !IsEditing}"
+                IsVisible="{Binding !IsEditing}"/>
+        <Button Content="Añadir modificación"
+                HorizontalAlignment="Right"
+                Command="{Binding ModificarUsuarioCommand}"
+                IsEnabled="{Binding IsEditing}"
+                IsVisible="{Binding IsEditing}"/>
+        <Button Content="Cancelar"
+                HorizontalAlignment="Right"
+                Command="{Binding SwitchModificarCommand}"
+                IsEnabled="{Binding IsEditing}"
+                IsVisible="{Binding IsEditing}"/>
+      </StackPanel>
+    </Border>
+
+  </Grid>
+</UserControl>
