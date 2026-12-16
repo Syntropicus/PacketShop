@@ -59,7 +59,7 @@
                     <DataGridTemplateColumn Header="Cantidad" Width="130">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="models:Fruit">
-                                <TextBox Text = "{Binding Cantidad, Mode=TwoWay} "
+                                <TextBox Text = "{Binding Cantidad, Mode=TwoWay}"
                                         PlaceholderText="0"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"/>

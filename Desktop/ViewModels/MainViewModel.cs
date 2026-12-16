@@ -25,6 +25,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string _draftMail;
     
     public UsersViewModel UsersVm { get; } = new();
+    public FruitsViewModel FruitsVm { get; } = new();
     public ObservableCollection<User> UsersList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
     public ObservableCollection<string> MailInbox { get; } = new();
@@ -36,6 +37,7 @@ public partial class MainViewModel : ViewModelBase
         Email = "cachitosatanico777@gmail.com";
         CurrentView = new MenuView();
         UsersVm.goToMenu += AccessMenu;
+        FruitsVm.goToMenu += AccessMenu;
     }
 
     public MainViewModel(AuthService authService)
@@ -111,7 +113,7 @@ public partial class MainViewModel : ViewModelBase
     private void AccessTransactions() => CurrentView = new TransactionsView();
 
     [RelayCommand]
-    private void AccessFruits() => CurrentView = new FruitsView();
+    private void AccessFruits() => CurrentView = new FruitsView{ DataContext = FruitsVm };
     
     [RelayCommand]
     private void AccessMail() => CurrentView = new MailView();

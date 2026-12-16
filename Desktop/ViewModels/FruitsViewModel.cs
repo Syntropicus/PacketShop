@@ -25,6 +25,7 @@ public partial class FruitsViewModel : ViewModelBase {
 
     public FruitsViewModel() {
         IsEditing = false;
+        AñadirPaquete();
     }
 
     [RelayCommand]
@@ -32,6 +33,17 @@ public partial class FruitsViewModel : ViewModelBase {
         goToMenu?.Invoke();
     }
 
+    [RelayCommand]
+    private void AñadirPaquete() {
+        FruitsList.Add(new Fruit {
+            Id_Fruta = FruitsList.Count,
+            Existencias = 10,
+            Nombre_Fruta = "Mandarina",
+            Precio_Caja = 150,
+            Suspendido = false
+        });
+    }
+    
     [RelayCommand]
     private async Task Comprar() {
         // Se supone que en verdad debería agregarlo como nuevo en SQL y por ende darle una Id,
