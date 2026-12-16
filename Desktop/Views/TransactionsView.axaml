@@ -48,9 +48,9 @@
             </DataGrid.Styles>
             
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Id_Transaccion" Binding="{Binding Id_Transaccion}" Width="*"  />
-                <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo_Movimiento}" Width="*" />
-                <DataGridTextColumn Header="Fecha" Binding="{Binding  Fecha_Hora}" Width="*" />
+                <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo_Movimiento}" Width="*/2" />
+                <DataGridTextColumn Header="Fecha" Binding="{Binding  Fecha_Hora}" Width="*/1.5" />
+                <DataGridTextColumn Header="Nota" Binding="{Binding  Nota}" Width="*" />
             </DataGrid.Columns>
             
         </DataGrid>

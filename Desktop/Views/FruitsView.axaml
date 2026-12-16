@@ -70,7 +70,7 @@
                 
             </DataGrid>
             <Grid Grid.Row="2"
-                  ColumnDefinitions="Auto,Auto"
+                  ColumnDefinitions="Auto,Auto,Auto"
                   HorizontalAlignment="Center">
                 <Button Grid.Row="0" 
                         Grid.Column="0"
@@ -87,6 +87,14 @@
                         Background="{DynamicResource Rojo}"
                         Foreground="{DynamicResource RojoPastel}"
                         Command="{Binding ComprarCommand}"
+                />
+                <Button Grid.Row="0" 
+                        Grid.Column="2"
+                        Content="Mermar"
+                        Margin="4"
+                        Background="Coral"
+                        Foreground="{DynamicResource RojoPastel}"
+                        Command="{Binding MermarCommand}"
                 />
             </Grid>
         </Grid>
