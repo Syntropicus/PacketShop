@@ -8,6 +8,15 @@
              x:DataType="vm:MainViewModel">
 
     <Grid RowDefinitions="Auto,*,*" Margin="12">
+        <Button Grid.Row="0"
+                   Content="Menú"
+                   HorizontalAlignment="Left"
+                   Margin="0"
+                   FontWeight="Bold"
+                   FontSize="16"
+                   Background="{DynamicResource Rojo}"
+                   Foreground="{DynamicResource RojoPastel}"
+                   Command = "{Binding AccessMenuCommand}"/>
         <TextBlock Grid.Row="0"
                    Text="Buzón de Mensajes"
                    HorizontalAlignment="Center"

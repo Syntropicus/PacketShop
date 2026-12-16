@@ -3,10 +3,25 @@
              xmlns:vm="clr-namespace:Desktop.ViewModels"
              x:Class="Desktop.Views.UsersAdminView"
              x:DataType="vm:UsersViewModel">
-  <Grid RowDefinitions="*,Auto" Margin="16" RowSpacing="14">
-
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="14">
+    <Button Grid.Row="0"
+            Content="Menú"
+            HorizontalAlignment="Left"
+            Margin="0"
+            FontWeight="Bold"
+            FontSize="16"
+            Background="{DynamicResource Rojo}"
+            Foreground="{DynamicResource RojoPastel}"
+            Command="{Binding AccessMenuCommand}"/>
+        
+    <TextBlock Grid.Row="0"
+               Text="Usuarios Registrados"
+               HorizontalAlignment="Center"
+               Margin="8"
+               FontWeight="Bold"
+               FontSize="20" />
     <!-- Tabla de usuarios -->
-    <DataGrid Grid.Row="0"
+    <DataGrid Grid.Row="1"
               ItemsSource="{Binding UsersList}"
               AutoGenerateColumns="False"
               IsReadOnly="True"
@@ -49,7 +64,7 @@
     </DataGrid>
 
     <!-- Formulario inferior para añadir nuevo usuario -->
-    <Border Grid.Row="1" Padding="12" CornerRadius="6" BorderThickness="1">
+    <Border Grid.Row="2" Padding="12" CornerRadius="6" BorderThickness="1">
       <StackPanel Spacing="10">
         <TextBlock Text="Nuevo usuario" FontWeight="Bold" 
                    IsVisible="{Binding !IsEditing}"/>

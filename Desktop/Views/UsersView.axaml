@@ -8,6 +8,17 @@
              x:DataType="vm:UsersViewModel">
 
     <Grid RowDefinitions="Auto,*" Margin="12">
+                    
+        <Button Grid.Row="0"
+                Content="Menú"
+                HorizontalAlignment="Left"
+                Margin="0"
+                FontWeight="Bold"
+                FontSize="16"
+                Background="{DynamicResource Rojo}"
+                Foreground="{DynamicResource RojoPastel}"
+                Command="{Binding AccessMenuCommand}"/>
+        
         <TextBlock Grid.Row="0"
                    Text="Usuarios Registrados"
                    HorizontalAlignment="Center"
@@ -38,7 +49,7 @@
             </DataGrid.Styles>
             
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Id_Usuario" Binding="{Binding Id_Usuario}" Width="*"  />
+                <DataGridTextColumn Header="Nombre de Usuario" Binding="{Binding Usuario}" Width="*"  />
                 <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="*" />
             </DataGrid.Columns>
             

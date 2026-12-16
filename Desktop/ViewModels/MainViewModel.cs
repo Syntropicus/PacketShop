@@ -49,6 +49,7 @@ public partial class MainViewModel : ViewModelBase
         _currentView = new LoginView();
         Email = "cachitosatanico777@gmail.com";
         CurrentView = new MenuView();
+        UsersVm.goToMenu += AccessMenu;
     }
 
     public MainViewModel(AuthService authService)
@@ -102,7 +103,7 @@ public partial class MainViewModel : ViewModelBase
             }
 
             Password = string.Empty;
-            CurrentView = new MenuView();
+            AccessMenu();
         }
         catch (Exception ex)
         {
@@ -113,7 +114,10 @@ public partial class MainViewModel : ViewModelBase
             IsBusy = false;
         }
     }
-
+    
+    [RelayCommand]
+    private void AccessMenu() => CurrentView = new MenuView{ DataContext = this };
+    
     [RelayCommand]
     private void AccessUsers() => CurrentView = new UsersAdminView{ DataContext = UsersVm };
 

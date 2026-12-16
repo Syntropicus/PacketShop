@@ -5,4 +5,8 @@ public sealed class Fruit {
     public string Nombre_Fruta { get; set; } = string.Empty;
     public int Existencias { get; set; }
     public float Precio_Caja { get; set; }
+    public bool Suspendido { get; set; }
+    
+    // VARIABLE QUE EXPONE EL CAMPO CANTIDAD EN LA VENTA Y COMPRA DE FRUTAS
+    public int Cantidad { get; set; }
 }

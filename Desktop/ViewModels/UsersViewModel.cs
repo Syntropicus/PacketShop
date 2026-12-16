@@ -21,7 +21,7 @@ public partial class UsersViewModel: ViewModelBase {
     [ObservableProperty] private string _passwordHolder;
 
     [ObservableProperty] private bool _isEditing;
-    
+    public Action? goToMenu;
     
     public ObservableCollection<User> UsersList { get; } = new();
     
@@ -72,7 +72,13 @@ public partial class UsersViewModel: ViewModelBase {
             Usuario = "ManzanoElNoob"
         });
     }
+    
     [RelayCommand]
     private async Task ModificarUsuario(User usuario) {
+    }
+
+    [RelayCommand]
+    private void AccessMenu() {
+        goToMenu?.Invoke();
     }
 }
