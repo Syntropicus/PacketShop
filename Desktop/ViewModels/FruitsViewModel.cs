@@ -84,7 +84,16 @@ public partial class FruitsViewModel : ViewModelBase {
         }
         ClearPackageAmount();
     }
-
+    
+    [RelayCommand]
+    private async Task Mermar() {
+        foreach (var fruit in FruitsList) {
+            if (fruit.Cantidad <= 0) continue;
+            // LÓGICA DE MERMAR
+        }
+        ClearPackageAmount();
+    }
+    
     private void ClearPackageAmount() {
         foreach (var fruit in FruitsList) {
             fruit.Cantidad = 0;

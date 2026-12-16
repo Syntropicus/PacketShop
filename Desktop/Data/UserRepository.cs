@@ -4,6 +4,7 @@ using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
 using Desktop.Models;
+using Microsoft.Data.SqlClient;
 
 namespace Desktop.Data;
 
