@@ -1,7 +1,4 @@
-﻿using System;
-using System.Threading;
-using System.Threading.Tasks;
-using SoapService.Models;
+﻿using SoapService.Models;
 using SoapService.Contracts;
 using SoapService.Data;
 using SoapService.Services;

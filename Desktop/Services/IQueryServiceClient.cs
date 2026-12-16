@@ -4,9 +4,12 @@ using SoapService.Contracts;
 
 namespace Desktop.Services;
 
-[ServiceContract]
+[ServiceContract(Name = "IQueryService", Namespace = "http://tempuri.org/")]
 public interface IQueryServiceClient
 {
-    [OperationContract]
+    [OperationContract(
+        Name = "Login",
+        Action = "http://tempuri.org/IQueryService/Login",
+        ReplyAction = "http://tempuri.org/IQueryService/LoginResponse")]
     Task<LoginResult> LoginAsync(string email, string password);
 }

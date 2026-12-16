@@ -21,7 +21,7 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            string soapUrl = Environment.GetEnvironmentVariable("PACKETSHOP_SOAP_CONN") ?? string.Empty;
+            string soapUrl = Environment.GetEnvironmentVariable("PACKETSHOP_SOAP_URL") ?? string.Empty;
             if (string.IsNullOrWhiteSpace(soapUrl))
                 soapUrl = DefaultSoapUrl;
 
