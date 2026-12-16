@@ -1,0 +1,38 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Desktop.App"
+             xmlns:vm="using:Desktop.ViewModels"
+             xmlns:views="using:Desktop.Views"
+             xmlns:viewModels="clr-namespace:Desktop.ViewModels"
+             RequestedThemeVariant="Default"
+>
+    <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+    <Application.Resources>
+        <!-- Colores base y tipografia -->
+        <SolidColorBrush x:Key="Crema">#FFFDF5</SolidColorBrush>
+        <SolidColorBrush x:Key="Blanco">#FFFFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="Cacao">#3B2820</SolidColorBrush>
+        
+        <!-- Rol Administrador (Manzana Roja) -->
+        <SolidColorBrush x:Key="Rojo">#E53946</SolidColorBrush>
+        <SolidColorBrush x:Key="RojoPastel">#FFE5E8</SolidColorBrush>
+
+        <!-- Rol Empleado (Manzana Verde) -->
+        <SolidColorBrush x:Key="Verde">#58B932</SolidColorBrush>
+        <SolidColorBrush x:Key="VerdePastel">#E8F8E2</SolidColorBrush>
+    </Application.Resources>
+    
+    <Application.DataTemplates>
+        <DataTemplate DataType="viewModels:MainViewModel">
+            <views:LoginView />
+        </DataTemplate>
+        <DataTemplate DataType="viewModels:MainViewModel">
+            <views:MenuView />
+        </DataTemplate>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    </Application.Styles>
+</Application>

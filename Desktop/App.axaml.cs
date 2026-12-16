@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using DesktopApp.ViewModels;
-using DesktopApp.Views;
+using Desktop.ViewModels;
+using Desktop.Views;
 
-namespace DesktopApp;
+namespace Desktop;
 
 public partial class App : Application
 {

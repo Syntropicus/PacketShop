@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using DesktopApp.ViewModels;
+using Desktop.ViewModels;
 
-namespace DesktopApp;
+namespace Desktop;
 
 /// <summary>
 /// Given a view model, returns the corresponding view if possible.

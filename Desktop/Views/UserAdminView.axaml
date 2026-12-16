@@ -1,0 +1,49 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Desktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Desktop.Views.UserAdminView"
+             x:DataType="vm:MainViewModel">
+
+    <Grid RowDefinitions="Auto,*" Margin="12">
+        <TextBlock Grid.Row="0"
+                   Text="Usuarios Registrados"
+                   HorizontalAlignment="Center"
+                   Margin="8"
+                   FontWeight="Bold"
+                   FontSize="20" />
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding UsersList}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+            
+            <DataGrid.Styles>
+                <!-- Ejemplo de cómo cambiarle los colores al encabezado de la tabla -->
+                <Style Selector="DataGridColumnHeader">
+                    <Setter Property="Background" Value="{StaticResource Rojo}" />
+                    <Setter Property="Foreground" Value="{StaticResource RojoPastel}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </Style>
+
+                <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
+                <Style Selector="DataGridCell">
+                    <Setter Property="Foreground" Value="{StaticResource Blanco}" />
+                </Style>
+            </DataGrid.Styles>
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id_Usuario" Binding="{Binding Id_Usuario}" Width="*"  />
+                <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="*" />
+                <DataGridTextColumn Header="Usuario" Binding="{Binding Usuario}" Width="*" />
+                <DataGridTextColumn Header="Administrador" Binding="{Binding Administrador}" Width="*" />
+            </DataGrid.Columns>
+            
+        </DataGrid>
+    </Grid>
+</UserControl>

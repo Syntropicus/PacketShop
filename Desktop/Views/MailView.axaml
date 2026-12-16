@@ -1,0 +1,81 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Desktop.ViewModels"
+             xmlns:viewModels="clr-namespace:Desktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Desktop.Views.MailView"
+             x:DataType="viewModels:MainViewModel">
+
+    <Grid RowDefinitions="Auto,*,*" Margin="12">
+        <TextBlock Grid.Row="0"
+                   Text="Buzón de Mensajes"
+                   HorizontalAlignment="Center"
+                   Margin="8"
+                   FontWeight="Bold"
+                   FontSize="20" />
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding MailInbox}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+            
+            <DataGrid.Styles>
+                <!-- Ejemplo de cómo cambiarle los colores al encabezado de la tabla -->
+                <Style Selector="DataGridColumnHeader">
+                    <Setter Property="Background" Value="{StaticResource Verde}" />
+                    <Setter Property="Foreground" Value="{StaticResource VerdePastel}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="FontSize" Value="14" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                </Style>
+
+                <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
+                <Style Selector="DataGridCell">
+                    <Setter Property="Foreground" Value="{StaticResource Blanco}" />
+                </Style>
+            </DataGrid.Styles>
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Mensajes" Width="*"  
+                                    Binding="{Binding}"/>
+            </DataGrid.Columns>
+            
+        </DataGrid>
+        
+        <StackPanel Grid.Row="2"
+                    Margin="6">
+            <Border
+                Background="{DynamicResource Cacao}"
+                Height="32"
+                VerticalAlignment="Center"
+                Margin="16">
+                <TextBlock HorizontalAlignment="Center"
+                           Text = "Enviar mensaje:"
+                           Foreground="{DynamicResource Crema}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="8"
+                />
+            </Border>
+
+            <TextBox HorizontalAlignment="Center"
+                       PlaceholderText = "Mensaje"
+                       Margin="8"
+                       Text="{Binding DraftMail, Mode = TwoWay}"
+            />
+            <Button HorizontalAlignment="Center"
+                     Content = "Enviar"
+                     Margin="8"
+                     Command="{Binding SendMailCommand}"
+            />
+        </StackPanel>
+        
+    </Grid>
+</UserControl>

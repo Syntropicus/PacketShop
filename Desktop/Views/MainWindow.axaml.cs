@@ -1,6 +1,8 @@
+﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Markup.Xaml;
 
-namespace DesktopApp.Views;
+namespace Desktop.Views;
 
 public partial class MainWindow : Window
 {

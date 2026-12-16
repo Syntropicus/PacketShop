@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="DesktopApp/DesktopApp.csproj" />
+  <Project Path="Desktop/Desktop.csproj" />
   <Project Path="SoapService/SoapService.csproj" />
 </Solution>
