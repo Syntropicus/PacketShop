@@ -24,6 +24,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private bool _isBusy;
     [ObservableProperty] private object _currentView;
     [ObservableProperty] private string _draftMail = string.Empty;
+    [ObservableProperty] private CurrentAuthUser? _currentUser;
     
     public UsersViewModel UsersVm { get; } = new();
     public FruitsViewModel FruitsVm { get; } = new();
@@ -94,12 +95,14 @@ public partial class MainViewModel : ViewModelBase
                     : result.Message;
                 return;
             }
-            
-            //CurrentUserID = result.UserId;
-            //CurrentUsername = result.Username;
-            //IsCurrentUserAdmin = result.IsAdmin;
+
+            CurrentUser = new CurrentAuthUser(
+                result.UserId,
+                result.Email,
+                result.Username,
+                result.IsAdmin
+            );
             UserEmail = result.Email;
-            
             Password = string.Empty;
             AccessMenu();
         }

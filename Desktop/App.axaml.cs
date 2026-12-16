@@ -10,7 +10,7 @@ namespace Desktop;
 
 public partial class App : Application
 {
-    private const string DefaultSoapUrl = "http://localhost:5000/QueryService.svc";
+    private const string DefaultSoapUrl = "http://localhost:5076/QueryService.svc";
 
     public override void Initialize()
     {
@@ -21,7 +21,7 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            string soapUrl = Environment.GetEnvironmentVariable("PACKETSHOP_SOAP_URL") ?? string.Empty;
+            string soapUrl = Environment.GetEnvironmentVariable("PACKETSHOP_SOAP_CONN") ?? string.Empty;
             if (string.IsNullOrWhiteSpace(soapUrl))
                 soapUrl = DefaultSoapUrl;
 

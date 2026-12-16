@@ -1,7 +1,6 @@
 using System;
 using System.ServiceModel;
 using System.Threading.Tasks;
-using SoapService;
 using SoapService.Contracts;
 
 namespace Desktop.Services;
@@ -17,8 +16,8 @@ public sealed class SoapAuthClient(string endpointUrl)
         var binding = new BasicHttpBinding();
         var endpoint = new EndpointAddress(_endpointUrl);
 
-        var factory = new ChannelFactory<IQueryService>(binding, endpoint);
-        IQueryService channel = factory.CreateChannel();
+        var factory = new ChannelFactory<IQueryServiceClient>(binding, endpoint);
+        IQueryServiceClient channel = factory.CreateChannel();
 
         try
         {

@@ -60,7 +60,6 @@ public partial class UsersViewModel: ViewModelBase {
             Administrador = false,
             Correo = "Cachitodestroyer777@gmail.com",
             Fecha_Creacion = DateTime.Now,
-            PasswordHash = "Holajejeje",
             Suspendido = false,
             Usuario = "CachitoElPro"
         });
@@ -69,7 +68,6 @@ public partial class UsersViewModel: ViewModelBase {
             Administrador = false,
             Correo = "Manzanoarreglao@gmail.com",
             Fecha_Creacion = DateTime.Now,
-            PasswordHash = "Holajejeje",
             Suspendido = true,
             Usuario = "ManzanoElNoob"
         });
