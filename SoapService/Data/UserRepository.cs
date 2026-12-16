@@ -1,11 +1,8 @@
-using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Threading;
-using System.Threading.Tasks;
-using Desktop.Models;
+using SoapService.Models;
+using Microsoft.Data.SqlClient;
 
-namespace Desktop.Data;
+namespace SoapService.Data;
 
 public sealed class UserRepository(string connectionString)
 {
