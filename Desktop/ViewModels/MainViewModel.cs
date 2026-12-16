@@ -6,12 +6,15 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Desktop.Models;
+using Desktop.Services;
 using Desktop.Views;
+using SoapService.Contracts;
 
 namespace Desktop.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    private readonly SoapAuthClient? _soapAuthClient;
     private readonly CancellationTokenSource _cts = new();
     
     [ObservableProperty] private string _email = string.Empty;
@@ -20,7 +23,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string _errorMessagePassword = string.Empty;
     [ObservableProperty] private bool _isBusy;
     [ObservableProperty] private object _currentView;
-    [ObservableProperty] private string _draftMail;
+    [ObservableProperty] private string _draftMail = string.Empty;
     
     public UsersViewModel UsersVm { get; } = new();
     public FruitsViewModel FruitsVm { get; } = new();
@@ -28,19 +31,26 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
     public ObservableCollection<string> MailInbox { get; } = new();
     public static string UserEmail { get; set; } = string.Empty;
+    
     public MainViewModel()
     {
         IniciarEscuchaBuzon();
+        
         _currentView = new LoginView();
-        Email = "cachitosatanico777@gmail.com";
-        CurrentView = new MenuView();
+        Email = _email;
         UsersVm.goToMenu += AccessMenu;
         FruitsVm.goToMenu += AccessMenu;
     }
     
+    public MainViewModel(SoapAuthClient soapAuthClient) : this()
+    {
+        _soapAuthClient = soapAuthClient
+                          ?? throw new ArgumentNullException(nameof(soapAuthClient));
+    }
+    
     private void IniciarEscuchaBuzon()
     {
-        var listener = new BuzonSocketListener("25.2.123.169", 8081, MailInbox);
+        var listener = new BuzonSocketListener("25.XXX.XXX.XXX", 8081, MailInbox);
         _ = listener.EscucharAsync(_cts.Token);
     }
     
@@ -65,16 +75,31 @@ public partial class MainViewModel : ViewModelBase
         if (!string.IsNullOrEmpty(ErrorMessageEmail) || !string.IsNullOrEmpty(ErrorMessagePassword))
             return;
 
+        if (_soapAuthClient is null)
+        {
+            ErrorMessagePassword = "Cliente SOAP no inicializado.";
+            return;
+        }
+
         IsBusy = true;
         try
         {
-            bool authenticated = true;
-            if (!authenticated)
+            cancellationToken.ThrowIfCancellationRequested();
+
+            LoginResult result = await _soapAuthClient.LoginAsync(cleanEmail, Password);
+            if (!result.IsAuthenticated)
             {
-                ErrorMessagePassword = "Correo o contraseña incorrectos.";
+                ErrorMessagePassword = string.IsNullOrWhiteSpace(result.Message)
+                    ? "Correo o contraseña incorrectos."
+                    : result.Message;
                 return;
             }
-
+            
+            //CurrentUserID = result.UserId;
+            //CurrentUsername = result.Username;
+            //IsCurrentUserAdmin = result.IsAdmin;
+            UserEmail = result.Email;
+            
             Password = string.Empty;
             AccessMenu();
         }
