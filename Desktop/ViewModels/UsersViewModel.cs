@@ -15,11 +15,11 @@ namespace Desktop.ViewModels;
 
 public partial class UsersViewModel: ViewModelBase {
     [ObservableProperty] private string _nombreHolder;
-
     [ObservableProperty] private string _correoHolder;
-
     [ObservableProperty] private string _passwordHolder;
-
+    [ObservableProperty] private bool? _adminHolder;
+    [ObservableProperty] private bool? _suspendidoHolder;
+    
     [ObservableProperty] private bool _isEditing;
     public Action? goToMenu;
     
@@ -38,6 +38,8 @@ public partial class UsersViewModel: ViewModelBase {
             NombreHolder = string.Empty;
             CorreoHolder = string.Empty;
             PasswordHolder = string.Empty;
+            AdminHolder = null;
+            SuspendidoHolder = null;
             return;
         }
 
@@ -45,6 +47,8 @@ public partial class UsersViewModel: ViewModelBase {
         NombreHolder = usuario.Usuario;
         CorreoHolder = usuario.Correo;
         PasswordHolder = string.Empty;
+        AdminHolder = usuario.Administrador;
+        SuspendidoHolder = usuario.Suspendido;
     }
 
     [RelayCommand]

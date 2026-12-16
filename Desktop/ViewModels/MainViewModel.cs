@@ -16,33 +16,19 @@ public partial class MainViewModel : ViewModelBase
     private readonly AuthService? _authService;
     private readonly CancellationTokenSource _cts = new();
     
-    [ObservableProperty]
-    private string _email = string.Empty;
-
-    [ObservableProperty]
-    private string _password = string.Empty;
-
-    [ObservableProperty]
-    private string _errorMessageEmail = string.Empty;
-
-    [ObservableProperty]
-    private string _errorMessagePassword = string.Empty;
-
-    [ObservableProperty]
-    private bool _isBusy;
-
-    [ObservableProperty]
-    private object _currentView;
-
-    [ObservableProperty]
-    private string _draftMail;
+    [ObservableProperty] private string _email = string.Empty;
+    [ObservableProperty] private string _password = string.Empty;
+    [ObservableProperty] private string _errorMessageEmail = string.Empty;
+    [ObservableProperty] private string _errorMessagePassword = string.Empty;
+    [ObservableProperty] private bool _isBusy;
+    [ObservableProperty] private object _currentView;
+    [ObservableProperty] private string _draftMail;
     
     public UsersViewModel UsersVm { get; } = new();
     public ObservableCollection<User> UsersList { get; } = new();
-    public ObservableCollection<Fruit> FruitsList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
     public ObservableCollection<string> MailInbox { get; } = new();
-    
+    public static string UserEmail { get; set; } = string.Empty;
     public MainViewModel()
     {
         IniciarEscuchaBuzon();

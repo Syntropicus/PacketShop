@@ -8,7 +8,7 @@
              xmlns:models="clr-namespace:Desktop.Models"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Desktop.Views.FruitsView"
-             x:DataType="viewModels:MainViewModel">
+             x:DataType="viewModels:FruitsViewModel">
     <DockPanel>
         <Grid RowDefinitions="Auto,*,*" Margin="12">
             
@@ -23,7 +23,7 @@
                     Command = "{Binding AccessMenuCommand}"/>
             
             <TextBlock Grid.Row="0"
-                       Text="Cajas de Frutas"
+                       Text="Paquetes"
                        HorizontalAlignment="Center"
                        Margin="16"
                        FontWeight="Bold"
@@ -53,7 +53,7 @@
                 </DataGrid.Styles>
                 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Nombre de Fruta" Binding="{Binding Nombre_Fruta}" Width="*" />
+                    <DataGridTextColumn Header="Contiene" Binding="{Binding Nombre_Fruta}" Width="*" />
                     <DataGridTextColumn Header="Existencias" Binding="{Binding  Existencias}" Width="*" />
                     <DataGridTextColumn Header="Precio por Caja" Binding="{Binding Precio_Caja}" Width="*" />
                     <DataGridTemplateColumn Header="Cantidad" Width="130">
@@ -69,7 +69,29 @@
                 </DataGrid.Columns>
                 
             </DataGrid>
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="Auto,Auto"
+                  HorizontalAlignment="Center">
+                <Button Grid.Row="0" 
+                        Grid.Column="0"
+                        Content="Vender"
+                        Margin="4"
+                        Background="{DynamicResource Verde}"
+                        Foreground="{DynamicResource VerdePastel}"
+                        Command="{Binding VenderCommand}"
+                />
+                <Button Grid.Row="0" 
+                        Grid.Column="1"
+                        Content="Comprar"
+                        Margin="4"
+                        Background="{DynamicResource Rojo}"
+                        Foreground="{DynamicResource RojoPastel}"
+                        Command="{Binding ComprarCommand}"
+                />
+            </Grid>
         </Grid>
+
+        
     </DockPanel>
     
 </UserControl>

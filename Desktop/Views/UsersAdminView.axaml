@@ -43,8 +43,9 @@
       <DataGrid.Columns>
         <DataGridTextColumn Header="Usuario" Binding="{Binding Usuario}" Width="*" />
         <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="1.5*" />
+        <DataGridTextColumn Header="Administrador" Binding="{Binding Administrador}" Width="Auto" />
         <DataGridTextColumn Header="Suspendido" Binding="{Binding Suspendido}" Width="Auto" />
-
+        <DataGridTextColumn Header="Fecha de Creación" Binding="{Binding Fecha_Creacion}" Width="Auto" />
         <!-- Columna de botones Modificar e Inhabilitar -->
         <DataGridTemplateColumn Header="Acciones" Width="Auto">
           <DataGridTemplateColumn.CellTemplate>
@@ -71,10 +72,11 @@
         <TextBlock Text="Modificar usuario" FontWeight="Bold" 
                    IsVisible="{Binding IsEditing}"/>
         
-        <UniformGrid Columns="3" Rows="1" ColumnSpacing="8">
-          <TextBox Watermark="Nombre de Usuario" Text="{Binding NombreHolder}" />
-          <TextBox Watermark="Correo electrónico" Text="{Binding CorreoHolder}" />
-          <TextBox Watermark="Password" Text="{Binding PasswordHolder}" />
+        <UniformGrid Columns="4" Rows="1" ColumnSpacing="8">
+          <TextBox PlaceholderText="Nombre de Usuario" Text="{Binding NombreHolder}" />
+          <TextBox PlaceholderText="Correo electrónico" Text="{Binding CorreoHolder}" />
+          <TextBox PlaceholderText="Password" Text="{Binding PasswordHolder}" />
+          <TextBox PlaceholderText="True/False" Text="{Binding AdminHolder}" />
         </UniformGrid>
 
         <Button Content="Añadir usuario"
