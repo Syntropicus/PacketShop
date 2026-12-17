@@ -6,10 +6,14 @@ using SoapService.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 string connectionString =
-    Environment.GetEnvironmentVariable("PACKETSHOP_SQL_CONN") 
+    Environment.GetEnvironmentVariable("PACKETSHOP_SQL_CONN")
     ?? throw new InvalidOperationException("Missing environment variable PACKETSHOP_SQL_CONN");
-    
+
 builder.Services.AddSingleton(new UserRepository(connectionString));
+builder.Services.AddSingleton<FruitRepository>(_ => new FruitRepository(connectionString));
+builder.Services.AddSingleton<TransactionRepository>(sp =>
+    new TransactionRepository(connectionString, sp.GetRequiredService<FruitRepository>()));
+
 builder.Services.AddTransient<QueryService>();
 builder.Services.AddServiceModelServices();
 

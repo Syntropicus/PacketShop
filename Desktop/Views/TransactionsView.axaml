@@ -3,57 +3,268 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:Desktop.ViewModels"
-             xmlns:viewModels="clr-namespace:Desktop.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:models="clr-namespace:Desktop.Models"
+             mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="640"
              x:Class="Desktop.Views.TransactionsView"
-             x:DataType="viewModels:MainViewModel">
+             x:DataType="vm:TransactionsViewModel">
 
-    <Grid RowDefinitions="Auto,*" Margin="12">
-        <Button Grid.Row="0"
-                Content="Menú"
-                HorizontalAlignment="Left"
-                Margin="0"
-                FontWeight="Bold"
-                FontSize="16"
-                Background="{DynamicResource Rojo}"
-                Foreground="{DynamicResource RojoPastel}"
-                Command="{Binding AccessMenuCommand}"/>
-        <TextBlock Grid.Row="0"
-                   Text="Transacciones"
-                   HorizontalAlignment="Center"
-                   Margin="8"
-                   FontWeight="Bold"
-                   FontSize="20" />
+    <UserControl.Styles>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="{Binding HeaderBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{Binding HeaderForegroundBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="DataGridCell">
+            <Setter Property="Foreground" Value="{StaticResource Blanco}" />
+        </Style>
+    </UserControl.Styles>
 
-        <DataGrid Grid.Row="1"
-                  ItemsSource="{Binding TransactionsList}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  GridLinesVisibility="All"
-                  HorizontalAlignment="Stretch"
-                  VerticalAlignment="Stretch">
-            
-            <DataGrid.Styles>
-                <!-- Ejemplo de cómo cambiarle los colores al encabezado de la tabla -->
-                <Style Selector="DataGridColumnHeader">
-                    <Setter Property="Background" Value="{StaticResource Verde}" />
-                    <Setter Property="Foreground" Value="{StaticResource VerdePastel}" />
-                    <Setter Property="FontWeight" Value="SemiBold" />
-                </Style>
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="14" RowSpacing="10">
+        <!-- Encabezado principal -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0"
+                    Content="Menú"
+                    FontWeight="Bold"
+                    FontSize="15"
+                    Background="{DynamicResource Rojo}"
+                    Foreground="{DynamicResource RojoPastel}"
+                    Command="{Binding AccessMenuCommand}" />
 
-                <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
-                <Style Selector="DataGridCell">
-                    <Setter Property="Foreground" Value="{StaticResource Blanco}" />
-                </Style>
-            </DataGrid.Styles>
-            
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo_Movimiento}" Width="*" />
-                <DataGridTextColumn Header="Fecha" Binding="{Binding  Fecha_Hora}" Width="*" />
-                <DataGridTextColumn Header="Nota" Binding="{Binding  Nota}" Width="*" />
-            </DataGrid.Columns>
-            
-        </DataGrid>
-        
+            <TextBlock Grid.Column="1"
+                       Text="{Binding HeaderTitle}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                <Button Content="Ver Todas"
+                        IsVisible="{Binding HasActiveUserFilter}"
+                        Command="{Binding ClearUserFilterCommand}" />
+                <Button Content="Actualizar"
+                        Command="{Binding RefreshActiveTabCommand}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Barra de pestañas: Operaciones vs Transacciones -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+            <Button Content="Operaciones"
+                    Width="140"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding SetTabCommand}"
+                    CommandParameter="OPERACIONES" />
+            <Button Content="Transacciones"
+                    Width="140"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding SetTabCommand}"
+                    CommandParameter="TRANSACCIONES" />
+        </StackPanel>
+
+        <!-- PESTAÑA 1: OPERACIONES (Venta, Surtido, Merma, Catálogo) -->
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*"
+              RowSpacing="8"
+              IsVisible="{Binding IsOperationsTab}">
+
+            <!-- 4 botones de modo: Venta, Surtido (Admin), Merma, Catálogo (Admin) -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+                <Button Content="Venta"
+                        Width="115"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding SetModeCommand}"
+                        CommandParameter="VENTA" />
+                <Button Content="Surtido"
+                        Width="115"
+                        HorizontalContentAlignment="Center"
+                        IsVisible="{Binding IsCurrentUserAdmin}"
+                        Command="{Binding SetModeCommand}"
+                        CommandParameter="SURTIDO" />
+                <Button Content="Merma"
+                        Width="115"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding SetModeCommand}"
+                        CommandParameter="MERMA" />
+                <Button Content="Catálogo"
+                        Width="115"
+                        HorizontalContentAlignment="Center"
+                        IsVisible="{Binding IsCurrentUserAdmin}"
+                        Command="{Binding SetModeCommand}"
+                        CommandParameter="CATALOGO" />
+            </StackPanel>
+
+            <!-- Tabla de frutas (columnas dinámicas según modo) -->
+            <DataGrid Grid.Row="1"
+                      ItemsSource="{Binding FruitsList}"
+                      SelectedItem="{Binding SelectedFruit}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="All"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Contiene" Binding="{Binding Nombre_Fruta}" Width="*" />
+                    <DataGridTextColumn Header="Existencias" Binding="{Binding Existencias}" Width="Auto" />
+                    <DataGridTextColumn Header="Precio por Caja" Binding="{Binding Precio_Caja}" Width="Auto" />
+                    <DataGridTextColumn Header="Inhabilitada" Binding="{Binding Suspendido}" Width="Auto" />
+
+                    <DataGridTemplateColumn Header="Cantidad"
+                                            Width="120"
+                                            IsVisible="{Binding $parent[UserControl].((vm:TransactionsViewModel)DataContext).ShowQuantityColumn}">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="models:Fruit">
+                                <TextBox Text="{Binding Cantidad, Mode=TwoWay}"
+                                         PlaceholderText="0"
+                                         Margin="4,2" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Precio Compra"
+                                            Width="130"
+                                            IsVisible="{Binding $parent[UserControl].((vm:TransactionsViewModel)DataContext).ShowSupplyPriceColumn}">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="models:Fruit">
+                                <TextBox Text="{Binding PrecioCompraUnitario, Mode=TwoWay}"
+                                         PlaceholderText="0.00"
+                                         Margin="4,2" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- PESTAÑA 2: TRANSACCIONES / MIS TRANSACCIONES -->
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*"
+              RowSpacing="8"
+              IsVisible="{Binding IsTransactionsTab}">
+
+            <!-- Datos superiores del usuario inspeccionado (solo Administrador) -->
+            <Border Grid.Row="0"
+                    Padding="10"
+                    CornerRadius="6"
+                    BorderThickness="1"
+                    IsVisible="{Binding HasInspectedUser}">
+                <Grid ColumnDefinitions="*,*,*,*">
+                    <TextBlock Grid.Column="0" Text="{Binding InspectedUserId, StringFormat='ID: {0}'}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="{Binding InspectedUsername, StringFormat='Usuario: {0}'}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="2" Text="{Binding InspectedEmail, StringFormat='Correo: {0}'}" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="3" Text="{Binding InspectedRoleText, StringFormat='Rol: {0}'}" FontWeight="SemiBold" />
+                </Grid>
+            </Border>
+
+            <!-- Tabla de transacciones -->
+            <DataGrid Grid.Row="1"
+                      ItemsSource="{Binding TransactionsList}"
+                      SelectedItem="{Binding SelectedTransaction}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="All"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding IdTransaccion}" Width="Auto" />
+                    <DataGridTextColumn Header="ID Usuario" Binding="{Binding IdUsuario}" Width="Auto" />
+                    <DataGridTextColumn Header="Usuario" Binding="{Binding Username}" Width="*" />
+                    <DataGridTextColumn Header="Tipo" Binding="{Binding TipoMovimiento}" Width="Auto" />
+                    <DataGridTextColumn Header="Total" Binding="{Binding Total}" Width="Auto" />
+                    <DataGridTextColumn Header="Reembolsada" Binding="{Binding AlreadyRefunded}" Width="Auto" />
+                    <DataGridTextColumn Header="Fecha" Binding="{Binding FechaHora}" Width="1.2*" />
+                    <DataGridTextColumn Header="Nota" Binding="{Binding Nota}" Width="1.5*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- PIE INFERIOR SEGÚN PESTAÑA Y MODO -->
+        <Border Grid.Row="3" Padding="10" CornerRadius="6" BorderThickness="1">
+            <StackPanel Spacing="8">
+                <!-- Controles inferiores para VENTA / SURTIDO / MERMA -->
+                <StackPanel Spacing="8" IsVisible="{Binding IsOperationsTab}">
+                    <StackPanel Spacing="8" IsVisible="{Binding ShowQuantityColumn}">
+                        <TextBox Text="{Binding NotaOperacion}"
+                                 PlaceholderText="Nota opcional (ej. proveedor, lote, merma o ticket)..." />
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                            <Button Content="Confirmar Venta"
+                                    IsVisible="{Binding IsSellMode}"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    Background="{DynamicResource Verde}"
+                                    Foreground="{DynamicResource VerdePastel}"
+                                    Command="{Binding VenderCommand}" />
+                            <Button Content="Confirmar Surtido"
+                                    IsVisible="{Binding IsSupplyMode}"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    Background="{DynamicResource Rojo}"
+                                    Foreground="{DynamicResource RojoPastel}"
+                                    Command="{Binding ComprarCommand}" />
+                            <Button Content="Confirmar Merma"
+                                    IsVisible="{Binding IsWasteMode}"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    Background="Coral"
+                                    Foreground="{DynamicResource RojoPastel}"
+                                    Command="{Binding MermarCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Controles inferiores para CATÁLOGO (solo Administrador) -->
+                    <StackPanel Spacing="8" IsVisible="{Binding IsCatalogMode}">
+                        <!-- Alta de nueva fruta (sin existencias iniciales) -->
+                        <Grid ColumnDefinitions="2*,*,Auto" ColumnSpacing="8">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding NewFruitName}"
+                                     PlaceholderText="Nombre nueva fruta (ej. Mango)" />
+                            <TextBox Grid.Column="1"
+                                     Text="{Binding NewFruitPriceText}"
+                                     PlaceholderText="Precio por caja" />
+                            <Button Grid.Column="2"
+                                    Content="Crear Fruta"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    Background="{DynamicResource Rojo}"
+                                    Foreground="{DynamicResource RojoPastel}"
+                                    Command="{Binding CreateFruitCommand}" />
+                        </Grid>
+
+                        <!-- Edición de precio de lista y Habilitar/Inhabilitar fruta seleccionada -->
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding EditFruitPriceText}"
+                                     PlaceholderText="Nuevo precio de lista para fruta seleccionada" />
+                            <Button Grid.Column="1"
+                                    Content="Guardar Precio"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    Command="{Binding UpdateFruitPriceCommand}" />
+                            <Button Grid.Column="2"
+                                    Content="{Binding ToggleSuspendButtonText}"
+                                    IsEnabled="{Binding !IsBusy}"
+                                    Background="{DynamicResource Rojo}"
+                                    Foreground="{DynamicResource RojoPastel}"
+                                    Command="{Binding ToggleFruitSuspendedCommand}" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Controles inferiores para TRANSACCIONES -->
+                <StackPanel Spacing="8" IsVisible="{Binding IsTransactionsTab}">
+                    <TextBox Text="{Binding RefundNote}"
+                             PlaceholderText="Motivo o nota opcional para el reembolso completo..." />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                        <Button Content="Inspeccionar Usuario"
+                                IsVisible="{Binding IsCurrentUserAdmin}"
+                                Command="{Binding InspectSelectedUserCommand}"
+                                CommandParameter="{Binding SelectedTransaction}" />
+                        <Button Content="Reembolso Completo"
+                                IsEnabled="{Binding !IsBusy}"
+                                Background="{DynamicResource Rojo}"
+                                Foreground="{DynamicResource RojoPastel}"
+                                Command="{Binding RefundTransactionCommand}"
+                                CommandParameter="{Binding SelectedTransaction}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

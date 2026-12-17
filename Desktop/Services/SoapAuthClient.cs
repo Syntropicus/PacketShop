@@ -97,4 +97,38 @@ public sealed class SoapAuthClient(string endpointUrl)
         int targetUserId,
         bool isSuspended) =>
         InvokeAsync(ch => ch.SetUserSuspendedAsync(requesterUserId, targetUserId, isSuspended));
+    
+    public Task<List<FruitDto>> GetFruitsAsync(int requesterUserId) =>
+        InvokeAsync(ch => ch.GetFruitsAsync(requesterUserId));
+
+    public Task<TransactionActionResult> ExecuteTransactionAsync(ExecuteTransactionRequest request) =>
+        InvokeAsync(ch => ch.ExecuteTransactionAsync(request));
+
+    public Task<List<TransactionDto>> GetTransactionsAsync(int requesterUserId, int? filterByUserId = null) =>
+        InvokeAsync(ch => ch.GetTransactionsAsync(requesterUserId, filterByUserId));
+
+    public Task<TransactionActionResult> RefundCompleteTransactionAsync(
+        int requesterUserId,
+        int originalTransactionId,
+        string? note) =>
+        InvokeAsync(ch => ch.RefundCompleteTransactionAsync(requesterUserId, originalTransactionId, note));
+    
+    public Task<FruitActionResult> CreateFruitAsync(
+        int requesterUserId,
+        string nombreFruta,
+        decimal precioCaja,
+        int existenciasIniciales = 0) =>
+        InvokeAsync(ch => ch.CreateFruitAsync(requesterUserId, nombreFruta, precioCaja, existenciasIniciales));
+    
+    public Task<FruitActionResult> UpdateFruitPriceAsync(
+        int requesterUserId,
+        int fruitId,
+        decimal newPrecioCaja) =>
+        InvokeAsync(ch => ch.UpdateFruitPriceAsync(requesterUserId, fruitId, newPrecioCaja));
+
+    public Task<FruitActionResult> SetFruitSuspendedAsync(
+        int requesterUserId,
+        int fruitId,
+        bool isSuspended) =>
+        InvokeAsync(ch => ch.SetFruitSuspendedAsync(requesterUserId, fruitId, isSuspended));
 }

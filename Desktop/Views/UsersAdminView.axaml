@@ -3,6 +3,15 @@
              xmlns:vm="clr-namespace:Desktop.ViewModels"
              x:Class="Desktop.Views.UsersAdminView"
              x:DataType="vm:UsersViewModel">
+  
+  <UserControl.Styles>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="{Binding HeaderBackgroundBrush}" />
+      <Setter Property="Foreground" Value="{Binding HeaderForegroundBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </UserControl.Styles>
+  
   <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16" RowSpacing="14">
     <Button Grid.Row="0"
             Content="Menú"

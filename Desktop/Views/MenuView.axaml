@@ -10,89 +10,67 @@
     
     <!-- DISEÑO VISUAL -->
     <DockPanel Margin="8">
-            <StackPanel HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Margin="16"
-                        Spacing="32">
-                    <TextBlock FontSize="20"
-                               FontWeight="Bold"
-                               HorizontalAlignment="Center"
-                               Text="Consultar"
-                               TextAlignment="Center"/>
-                    <Grid Margin="4"
-                          ColumnDefinitions="*, *, *, *"
-                          RowDefinitions="Auto,Auto"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center">
-                            
-                        <Button Grid.Column ="0"
-                                Grid.Row="0"
-                                Content="Frutas"
-                                Width="128"
-                                HorizontalContentAlignment="Center"
-                                Margin="8"
-                                Command = "{Binding AccessFruitsCommand}">
-                        </Button>
-            
-                        <Button Grid.Column ="1"
-                                Grid.Row="0"
-                                Content="Transacciones"
-                                Width="128"
-                                HorizontalContentAlignment="Center"
-                                Margin="8"
-                                Command = "{Binding AccessTransactionsCommand}">
-                        </Button>
-                            
-                        <Button Grid.Column ="0"
-                                Grid.Row="1"
-                                Content="Usuarios"
-                                Width="128"
-                                HorizontalContentAlignment="Center"
-                                Margin="8"
-                                Command = "{Binding AccessUsersCommand}">
-                                
-                        </Button>
-                            
-                        <Button Grid.Column ="1"
-                                Grid.Row="1"
-                                Content="Buzón"
-                                Width="128"
-                                HorizontalContentAlignment="Center"
-                                Margin="8"
-                                Command = "{Binding AccessMailCommand}">
-                        </Button>
-                            
-                    </Grid>
-                    
-                    <Grid Margin="2"
-                          ColumnDefinitions="*,*"
-                          RowDefinitions="Auto"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center">
-                            
-                            <Button Grid.Column="0"
-                                    Grid.Row="0"
-                                    Content="Cerrar Sesion"
-                                    Width="128"
-                                    HorizontalContentAlignment="Center"
-                                    Margin="8"
-                                    Command="{Binding LogoutCommand}">
-                            </Button>
-                            
-                            <Button Grid.Column="1"
-                                    Grid.Row="0"
-                                    Content="Salir"
-                                    Width="128"
-                                    HorizontalContentAlignment="Center"
-                                    Margin="8"
-                                    Command="{Binding CloseAppCommand}">
-                            </Button>
-                            
-                    </Grid>
-                    
-            </StackPanel>
-            
-    </DockPanel> 
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="16"
+                    Spacing="28">
+            <TextBlock FontSize="20"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Text="Consultar"
+                       TextAlignment="Center" />
 
-    
+            <Grid Margin="4"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+                <Button Grid.Column="0"
+                        Grid.Row="0"
+                        Content="Transacciones"
+                        Width="140"
+                        HorizontalContentAlignment="Center"
+                        Margin="8"
+                        Command="{Binding AccessTransactionsCommand}" />
+
+                <Button Grid.Column="1"
+                        Grid.Row="0"
+                        Content="Usuarios"
+                        Width="140"
+                        HorizontalContentAlignment="Center"
+                        Margin="8"
+                        Command="{Binding AccessUsersCommand}" />
+
+                <Button Grid.Column="0"
+                        Grid.Row="1"
+                        Content="Buzón"
+                        Width="140"
+                        HorizontalContentAlignment="Center"
+                        Margin="8"
+                        Command="{Binding AccessMailCommand}" />
+            </Grid>
+
+            <Grid Margin="2"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+                <Button Grid.Column="0"
+                        Grid.Row="0"
+                        Content="Cerrar Sesion"
+                        Width="140"
+                        HorizontalContentAlignment="Center"
+                        Margin="8"
+                        Command="{Binding LogoutCommand}" />
+
+                <Button Grid.Column="1"
+                        Grid.Row="0"
+                        Content="Salir"
+                        Width="140"
+                        HorizontalContentAlignment="Center"
+                        Margin="8"
+                        Command="{Binding CloseAppCommand}" />
+            </Grid>
+        </StackPanel>
+    </DockPanel>
 </UserControl>

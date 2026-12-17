@@ -6,6 +6,14 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Desktop.Views.UsersView"
              x:DataType="vm:UsersViewModel">
+    
+    <UserControl.Styles>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="{Binding HeaderBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{Binding HeaderForegroundBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </UserControl.Styles>
 
     <Grid RowDefinitions="Auto,*,Auto" Margin="12" RowSpacing="10">
 

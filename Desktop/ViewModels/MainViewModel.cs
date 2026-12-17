@@ -28,8 +28,8 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private CurrentAuthUser? _currentUser;
     
     private UsersViewModel UsersVm { get; } = new();
-    private FruitsViewModel FruitsVm { get; } = new();
-    private WinShutdown WinShutdown {get; } = new();
+    private TransactionsViewModel TransactionsVm { get; } = new();
+    private WinShutdown WinShutdown { get; } = new();
     
     public ObservableCollection<User> UsersList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
@@ -43,7 +43,7 @@ public partial class MainViewModel : ViewModelBase
         _currentView = new LoginView();
         Email = _email;
         UsersVm.goToMenu += AccessMenu;
-        FruitsVm.goToMenu += AccessMenu;
+        TransactionsVm.goToMenu += AccessMenu;
     }
     
     public MainViewModel(SoapAuthClient soapAuthClient) : this()
@@ -107,6 +107,7 @@ public partial class MainViewModel : ViewModelBase
             );
             
             UsersVm.ConfigureSession(_soapAuthClient, CurrentUser);
+            TransactionsVm.ConfigureSession(_soapAuthClient, CurrentUser);
             
             UserEmail = result.Email;
             Password = string.Empty;
@@ -123,10 +124,11 @@ public partial class MainViewModel : ViewModelBase
     }
     
     [RelayCommand]
-    private void AccessMenu() => CurrentView = new MenuView{ DataContext = this };
+    private void AccessMenu() => CurrentView = new MenuView { DataContext = this };
     
     [RelayCommand]
-    private void AccessUsers(){
+    private void AccessUsers()
+    {
         if (CurrentUser is null)
         {
             CurrentView = new LoginView();
@@ -142,16 +144,28 @@ public partial class MainViewModel : ViewModelBase
     }
     
     [RelayCommand]
-    private void AccessTransactions() => CurrentView = new TransactionsView();
+    private void AccessTransactions()
+    {
+        if (CurrentUser is null)
+        {
+            CurrentView = new LoginView();
+            return;
+        }
+
+        TransactionsVm.ConfigureSession(_soapAuthClient, CurrentUser);
+        _ = TransactionsVm.LoadFruitsAsync();
+        CurrentView = new TransactionsView { DataContext = TransactionsVm };
+    }
     
     [RelayCommand]
-    private void AccessFruits() => CurrentView = new FruitsView{ DataContext = FruitsVm };
+    private void AccessFruits() => AccessTransactions();
     
     [RelayCommand]
     private void AccessMail() => CurrentView = new MailView();
     
     [RelayCommand]
-    private async Task SendMail() {
+    private async Task SendMail()
+    {
         if (DraftMail == string.Empty || MemoryExtensions.IsWhiteSpace(DraftMail)) return;
         await MailSender.SendMessage(Email, DraftMail);
     }
@@ -162,12 +176,15 @@ public partial class MainViewModel : ViewModelBase
         CurrentUser = null;
         Password = string.Empty;
         ErrorMessageEmail = string.Empty;
+        ErrorMessagePassword = string.Empty;
         UserEmail = string.Empty;
         Email = string.Empty;
         CurrentView = new LoginView();
 
         UsersVm.ConfigureSession(null, null);
         UsersVm.UsersList.Clear();
+
+        TransactionsVm.ClearSessionData();
     }
     
     [RelayCommand]
@@ -185,12 +202,12 @@ public partial class MainViewModel : ViewModelBase
         try
         {
             WinShutdown.Exit();
-        } catch (OperationCanceledException) {};
+        }
+        catch (OperationCanceledException) {}
 
         if (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.Shutdown();
         }
-        
     }
 }

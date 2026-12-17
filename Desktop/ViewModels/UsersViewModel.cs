@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Desktop.Models;
@@ -29,6 +30,14 @@ public partial class UsersViewModel : ViewModelBase
     [ObservableProperty] private bool _isCurrentUserAdmin;
 
     public Action? goToMenu;
+    
+    public Avalonia.Media.IBrush HeaderBackgroundBrush => IsCurrentUserAdmin
+        ? (Avalonia.Application.Current?.FindResource("Rojo") as Avalonia.Media.IBrush ?? Avalonia.Media.Brushes.Crimson)
+        : (Avalonia.Application.Current?.FindResource("Verde") as Avalonia.Media.IBrush ?? Avalonia.Media.Brushes.SeaGreen);
+
+    public Avalonia.Media.IBrush HeaderForegroundBrush => IsCurrentUserAdmin
+        ? (Avalonia.Application.Current?.FindResource("RojoPastel") as Avalonia.Media.IBrush ?? Avalonia.Media.Brushes.White)
+        : (Avalonia.Application.Current?.FindResource("VerdePastel") as Avalonia.Media.IBrush ?? Avalonia.Media.Brushes.White);
 
     public ObservableCollection<User> UsersList { get; } = new();
 
@@ -42,6 +51,8 @@ public partial class UsersViewModel : ViewModelBase
         _soapClient = soapClient;
         _currentUser = currentUser;
         IsCurrentUserAdmin = currentUser?.IsAdmin ?? false;
+        OnPropertyChanged(nameof(HeaderBackgroundBrush));
+        OnPropertyChanged(nameof(HeaderForegroundBrush));
     }
 
     [RelayCommand]

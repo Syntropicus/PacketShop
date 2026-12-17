@@ -38,4 +38,42 @@ public interface IQueryService
         int targetUserId,
         bool isSuspended
     );
+
+    [OperationContract]
+    Task<List<FruitDto>> GetFruitsAsync(int requesterUserId);
+
+    [OperationContract]
+    Task<TransactionActionResult> ExecuteTransactionAsync(ExecuteTransactionRequest request);
+
+    [OperationContract]
+    Task<List<TransactionDto>> GetTransactionsAsync(int requesterUserId, int? filterByUserId = null);
+
+    [OperationContract]
+    Task<TransactionActionResult> RefundCompleteTransactionAsync(
+        int requesterUserId,
+        int originalTransactionId,
+        string? note
+    );
+    
+    [OperationContract]
+    Task<FruitActionResult> CreateFruitAsync(
+        int requesterUserId,
+        string nombreFruta,
+        decimal precioCaja,
+        int existenciasIniciales = 0
+    );
+    
+    [OperationContract]
+    Task<FruitActionResult> UpdateFruitPriceAsync(
+        int requesterUserId,
+        int fruitId,
+        decimal newPrecioCaja
+    );
+
+    [OperationContract]
+    Task<FruitActionResult> SetFruitSuspendedAsync(
+        int requesterUserId,
+        int fruitId,
+        bool isSuspended
+    );
 }
