@@ -562,7 +562,7 @@ public partial class TransactionsViewModel : ViewModelBase
         InspectedUserId = targetTx.IdUsuario;
         InspectedUsername = targetTx.Username;
         InspectedEmail = targetTx.Email;
-        InspectedRoleText = targetTx.IsUserAdmin ? "Administrador" : "Usuario estándar";
+        InspectedRoleText = targetTx.IsUserAdmin ? "Administrador" : "Usuario";
         ActiveFilterUserId = targetTx.IdUsuario;
 
         await LoadTransactionsAsync();

@@ -7,16 +7,31 @@
              x:Class="Desktop.Views.MailView"
              x:DataType="vm:MainViewModel">
 
+    <UserControl.Styles>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="{Binding HeaderBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{Binding HeaderForegroundBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="DataGridCell">
+            <Setter Property="Foreground" Value="{StaticResource Blanco}" />
+        </Style>
+    </UserControl.Styles>
+
     <Grid RowDefinitions="Auto,*,*" Margin="12">
         <Button Grid.Row="0"
-                   Content="Menú"
-                   HorizontalAlignment="Left"
-                   Margin="0"
-                   FontWeight="Bold"
-                   FontSize="16"
-                   Background="{DynamicResource Rojo}"
-                   Foreground="{DynamicResource RojoPastel}"
-                   Command = "{Binding AccessMenuCommand}"/>
+                Content="Menú"
+                HorizontalAlignment="Left"
+                Margin="0"
+                FontWeight="Bold"
+                FontSize="16"
+                Background="{Binding HeaderBackgroundBrush}"
+                Foreground="{Binding HeaderForegroundBrush}"
+                Command="{Binding AccessMenuCommand}" />
         <TextBlock Grid.Row="0"
                    Text="Buzón de Mensajes"
                    HorizontalAlignment="Center"
@@ -31,61 +46,38 @@
                   GridLinesVisibility="All"
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
-            
-            <DataGrid.Styles>
-                <!-- Ejemplo de cómo cambiarle los colores al encabezado de la tabla -->
-                <Style Selector="DataGridColumnHeader">
-                    <Setter Property="Background" Value="{StaticResource Verde}" />
-                    <Setter Property="Foreground" Value="{StaticResource VerdePastel}" />
-                    <Setter Property="FontWeight" Value="SemiBold" />
-                    <Setter Property="FontSize" Value="14" />
-                    <Setter Property="HorizontalAlignment" Value="Stretch" />
-                    <Setter Property="HorizontalContentAlignment" Value="Center" />
-                </Style>
-
-                <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
-                <Style Selector="DataGridCell">
-                    <Setter Property="Foreground" Value="{StaticResource Blanco}" />
-                </Style>
-            </DataGrid.Styles>
-            
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Mensajes" Width="*"  
-                                    Binding="{Binding}"/>
+                <DataGridTextColumn Header="Mensajes"
+                                    Width="*"
+                                    Binding="{Binding}" />
             </DataGrid.Columns>
-            
         </DataGrid>
-        
+
         <StackPanel Grid.Row="2"
                     Margin="6">
-            <Border
-                Background="{DynamicResource Cacao}"
-                Height="32"
-                VerticalAlignment="Center"
-                Margin="16">
+            <Border Background="{DynamicResource Cacao}"
+                    Height="32"
+                    VerticalAlignment="Center"
+                    Margin="16">
                 <TextBlock HorizontalAlignment="Center"
-                           Text = "Enviar mensaje:"
+                           Text="Enviar mensaje:"
                            Foreground="{DynamicResource Crema}"
                            FontSize="14"
                            FontWeight="SemiBold"
                            VerticalAlignment="Center"
-                           Margin="8"
-                />
+                           Margin="8" />
             </Border>
 
             <TextBox HorizontalAlignment="Center"
-                       PlaceholderText = "Mensaje"
-                       Margin="8"
-                       Text="{Binding DraftMail, Mode = TwoWay}"
-                       MinWidth="500"
-                       HorizontalContentAlignment="Center"
-            />
-            <Button HorizontalAlignment="Center"
-                     Content = "Enviar"
+                     PlaceholderText="Mensaje"
                      Margin="8"
-                     Command="{Binding SendMailCommand}"
-            />
+                     Text="{Binding DraftMail, Mode=TwoWay}"
+                     MinWidth="500"
+                     HorizontalContentAlignment="Center" />
+            <Button HorizontalAlignment="Center"
+                    Content="Enviar"
+                    Margin="8"
+                    Command="{Binding SendMailCommand}" />
         </StackPanel>
-        
     </Grid>
 </UserControl>

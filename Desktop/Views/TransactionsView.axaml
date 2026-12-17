@@ -26,8 +26,8 @@
                     Content="Menú"
                     FontWeight="Bold"
                     FontSize="15"
-                    Background="{DynamicResource Rojo}"
-                    Foreground="{DynamicResource RojoPastel}"
+                    Background="{Binding HeaderBackgroundBrush}"
+                    Foreground="{Binding HeaderForegroundBrush}"
                     Command="{Binding AccessMenuCommand}" />
 
             <TextBlock Grid.Column="1"

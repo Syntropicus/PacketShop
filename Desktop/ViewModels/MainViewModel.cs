@@ -3,7 +3,10 @@ using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Desktop.Models;
@@ -30,11 +33,16 @@ public partial class MainViewModel : ViewModelBase
     private UsersViewModel UsersVm { get; } = new();
     private TransactionsViewModel TransactionsVm { get; } = new();
     private WinShutdown WinShutdown { get; } = new();
-    
-    public ObservableCollection<User> UsersList { get; } = new();
-    public ObservableCollection<Transaction> TransactionsList { get; } = new();
     public ObservableCollection<string> MailInbox { get; } = new();
     public static string UserEmail { get; set; } = string.Empty;
+    
+    public IBrush HeaderBackgroundBrush => CurrentUser?.IsAdmin == true
+        ? (Application.Current?.FindResource("Rojo") as IBrush ?? Brushes.Crimson)
+        : (Application.Current?.FindResource("Verde") as IBrush ?? Brushes.SeaGreen);
+
+    public IBrush HeaderForegroundBrush => CurrentUser?.IsAdmin == true
+        ? (Application.Current?.FindResource("RojoPastel") as IBrush ?? Brushes.White)
+        : (Application.Current?.FindResource("VerdePastel") as IBrush ?? Brushes.White);
     
     private MainViewModel()
     {
@@ -183,6 +191,9 @@ public partial class MainViewModel : ViewModelBase
 
         UsersVm.ConfigureSession(null, null);
         UsersVm.UsersList.Clear();
+        
+        OnPropertyChanged(nameof(HeaderBackgroundBrush));
+        OnPropertyChanged(nameof(HeaderForegroundBrush));
 
         TransactionsVm.ClearSessionData();
     }
