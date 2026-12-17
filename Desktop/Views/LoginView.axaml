@@ -14,22 +14,32 @@
                 VerticalAlignment="Center"
                 Spacing="12"
                 Width="280">
+        
         <TextBlock Text="Pantalla de Login"
                    FontSize="20"
                    FontWeight="Bold" />
+        
         <TextBox PlaceholderText="Ingresa tu Email"
                  Text="{Binding Email}" />
+        
         <TextBlock Text="{Binding ErrorMessageEmail}"
                    TextWrapping="Wrap" />
+        
         <TextBox PlaceholderText="Ingresa tu Password"
                  Text="{Binding Password}" />
+        
         <TextBlock Text="{Binding ErrorMessagePassword}"
                    TextWrapping="Wrap" />
+        
         <Button Content="Login" 
                 Command="{Binding EnterMenuCommand}"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center" />
         
+        <Button Content="Salir"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Command="{Binding CloseAppCommand}" />
 
     </StackPanel>
 </UserControl>

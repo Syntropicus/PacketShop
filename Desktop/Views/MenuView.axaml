@@ -63,11 +63,35 @@
                         </Button>
                             
                     </Grid>
+                    
+                    <Grid Margin="2"
+                          ColumnDefinitions="*,*"
+                          RowDefinitions="Auto"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                            
+                            <Button Grid.Column="0"
+                                    Grid.Row="0"
+                                    Content="Cerrar Sesion"
+                                    Width="128"
+                                    HorizontalContentAlignment="Center"
+                                    Margin="8"
+                                    Command="{Binding LogoutCommand}">
+                            </Button>
+                            
+                            <Button Grid.Column="1"
+                                    Grid.Row="0"
+                                    Content="Salir"
+                                    Width="128"
+                                    HorizontalContentAlignment="Center"
+                                    Margin="8"
+                                    Command="{Binding CloseAppCommand}">
+                            </Button>
+                            
+                    </Grid>
+                    
             </StackPanel>
-
-
-
-   
+            
     </DockPanel> 
 
     

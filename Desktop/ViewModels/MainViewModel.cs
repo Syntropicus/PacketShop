@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Controls.ApplicationLifetimes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Desktop.Models;
@@ -26,14 +27,16 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string _draftMail = string.Empty;
     [ObservableProperty] private CurrentAuthUser? _currentUser;
     
-    public UsersViewModel UsersVm { get; } = new();
-    public FruitsViewModel FruitsVm { get; } = new();
+    private UsersViewModel UsersVm { get; } = new();
+    private FruitsViewModel FruitsVm { get; } = new();
+    private WinShutdown WinShutdown {get; } = new();
+    
     public ObservableCollection<User> UsersList { get; } = new();
     public ObservableCollection<Transaction> TransactionsList { get; } = new();
     public ObservableCollection<string> MailInbox { get; } = new();
     public static string UserEmail { get; set; } = string.Empty;
     
-    public MainViewModel()
+    private MainViewModel()
     {
         IniciarEscuchaBuzon();
         
@@ -135,5 +138,39 @@ public partial class MainViewModel : ViewModelBase
     private async Task SendMail() {
         if (DraftMail == string.Empty || MemoryExtensions.IsWhiteSpace(DraftMail)) return;
         await MailSender.SendMessage(Email, DraftMail);
+    }
+
+    [RelayCommand]
+    private void Logout()
+    {
+        CurrentUser = null;
+        Password = string.Empty;
+        ErrorMessageEmail = string.Empty;
+        ErrorMessageEmail = string.Empty;
+        UserEmail = string.Empty;
+        Email = string.Empty;
+        CurrentView = new LoginView();
+    }
+
+    [RelayCommand]
+    private void CloseApp()
+    {
+        try
+        {
+            if (!_cts.IsCancellationRequested)
+                _cts.Cancel();
+        }
+        catch (ObjectDisposedException) {}
+
+        try
+        {
+            WinShutdown.Exit();
+        } catch (OperationCanceledException) {};
+
+        if (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.Shutdown();
+        }
+            
     }
 }
