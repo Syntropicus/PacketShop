@@ -2,29 +2,35 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:Desktop.ViewModels"
+             xmlns:vm="clr-namespace:Desktop.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Desktop.Views.UsersView"
              x:DataType="vm:UsersViewModel">
 
-    <Grid RowDefinitions="Auto,*" Margin="12">
-                    
-        <Button Grid.Row="0"
-                Content="Menú"
-                HorizontalAlignment="Left"
-                Margin="0"
-                FontWeight="Bold"
-                FontSize="16"
-                Background="{DynamicResource Rojo}"
-                Foreground="{DynamicResource RojoPastel}"
-                Command="{Binding AccessMenuCommand}"/>
-        
-        <TextBlock Grid.Row="0"
-                   Text="Usuarios Registrados"
-                   HorizontalAlignment="Center"
-                   Margin="8"
-                   FontWeight="Bold"
-                   FontSize="20" />
+    <Grid RowDefinitions="Auto,*,Auto" Margin="12" RowSpacing="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0"
+                    Content="Menú"
+                    HorizontalAlignment="Left"
+                    FontWeight="Bold"
+                    FontSize="16"
+                    Background="{DynamicResource Verde}"
+                    Foreground="{DynamicResource VerdePastel}"
+                    Command="{Binding AccessMenuCommand}" />
+
+            <TextBlock Grid.Column="1"
+                       Text="Usuarios Activos"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20" />
+
+            <Button Grid.Column="2"
+                    Content="Editar mis datos"
+                    HorizontalAlignment="Right"
+                    Command="{Binding EditOwnProfileCommand}" />
+        </Grid>
 
         <DataGrid Grid.Row="1"
                   ItemsSource="{Binding UsersList}"
@@ -33,26 +39,48 @@
                   GridLinesVisibility="All"
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
-            
+
             <DataGrid.Styles>
-                <!-- Ejemplo de cómo cambiarle los colores al encabezado de la tabla -->
                 <Style Selector="DataGridColumnHeader">
                     <Setter Property="Background" Value="{StaticResource Verde}" />
                     <Setter Property="Foreground" Value="{StaticResource VerdePastel}" />
                     <Setter Property="FontWeight" Value="SemiBold" />
                 </Style>
 
-                <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
                 <Style Selector="DataGridCell">
                     <Setter Property="Foreground" Value="{StaticResource Blanco}" />
                 </Style>
             </DataGrid.Styles>
-            
+
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Nombre de Usuario" Binding="{Binding Usuario}" Width="*"  />
-                <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="*" />
+                <DataGridTextColumn Header="Nombre de Usuario" Binding="{Binding Usuario}" Width="*" />
+                <DataGridTextColumn Header="Correo" Binding="{Binding Correo}" Width="1.5*" />
+                <DataGridTextColumn Header="Administrador" Binding="{Binding Administrador}" Width="Auto" />
             </DataGrid.Columns>
-            
         </DataGrid>
+
+        <Border Grid.Row="2" Padding="12" CornerRadius="6" BorderThickness="1"
+                IsVisible="{Binding IsEditing}">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Editar mis datos" FontWeight="Bold" />
+
+                <UniformGrid Columns="3" Rows="1" ColumnSpacing="8">
+                    <TextBox PlaceholderText="Nombre de Usuario" Text="{Binding NombreHolder}" />
+                    <TextBox PlaceholderText="Correo electrónico" Text="{Binding CorreoHolder}" />
+                    <TextBox PlaceholderText="Nueva contraseña (opcional)"
+                             PasswordChar="*"
+                             Text="{Binding PasswordHolder}" />
+                </UniformGrid>
+
+                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                    <Button Content="Guardar cambios"
+                            Command="{Binding ModifyUserCommand}" />
+                    <Button Content="Cancelar"
+                            Command="{Binding SwitchModificarCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

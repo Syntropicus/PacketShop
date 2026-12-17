@@ -18,6 +18,9 @@ public sealed class UserDto
     public bool IsAdmin  { get; set; }
     
     [DataMember]
+    public bool IsSuspended { get; set; }
+    
+    [DataMember]
     public DateTime CreatedAt { get; set; }
 }
 

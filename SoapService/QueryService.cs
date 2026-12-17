@@ -74,13 +74,16 @@ public sealed class QueryService(UserRepository userRepository) : IQueryService
             ? allUsers
             : allUsers.Where(u => !u.Suspendido);
 
-        return filtered.Select(u => new UserDto
+        return filtered.Select(u =>
         {
-            IdUsuario = u.Id_Usuario,
-            Email = u.Correo,
-            Username = u.Usuario,
-            IsAdmin = u.Administrador,
-            CreatedAt = u.Fecha_Creacion
+            var dto = new UserDto();
+            dto.IdUsuario = u.Id_Usuario;
+            dto.Email = u.Correo;
+            dto.Username = u.Usuario;
+            dto.IsAdmin = u.Administrador;
+            dto.IsSuspended = u.Suspendido;
+            dto.CreatedAt = u.Fecha_Creacion;
+            return dto;
         }).ToList();
     }
 

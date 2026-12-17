@@ -63,28 +63,28 @@ public partial class MainViewModel : ViewModelBase
     {
         ErrorMessageEmail = string.Empty;
         ErrorMessagePassword = string.Empty;
-
+        
         string cleanEmail = Email.Trim();
         bool isEmailEmpty = string.IsNullOrWhiteSpace(cleanEmail);
         bool isPasswordEmpty = string.IsNullOrEmpty(Password);
         bool isInvalidEmail = !isEmailEmpty && !Regex.IsMatch(cleanEmail, RegexValidations.Email);
         bool isInvalidPassword = !isPasswordEmpty && !Regex.IsMatch((string)Password, RegexValidations.Password);
-
+        
         if (isEmailEmpty) ErrorMessageEmail = "Ingresa un Email no vacío.";
         else if (isInvalidEmail) ErrorMessageEmail = "Ingresa un Email válido.";
-
+        
         if (isPasswordEmpty) ErrorMessagePassword = "Ingresa un Password no vacío.";
         else if (isInvalidPassword) ErrorMessagePassword = "Ingresa un Password válido.";
-
+        
         if (!string.IsNullOrEmpty(ErrorMessageEmail) || !string.IsNullOrEmpty(ErrorMessagePassword))
             return;
-
+        
         if (_soapAuthClient is null)
         {
             ErrorMessagePassword = "Cliente SOAP no inicializado.";
             return;
         }
-
+        
         IsBusy = true;
         try
         {
@@ -105,6 +105,9 @@ public partial class MainViewModel : ViewModelBase
                 result.Username,
                 result.IsAdmin
             );
+            
+            UsersVm.ConfigureSession(_soapAuthClient, CurrentUser);
+            
             UserEmail = result.Email;
             Password = string.Empty;
             AccessMenu();
@@ -123,45 +126,62 @@ public partial class MainViewModel : ViewModelBase
     private void AccessMenu() => CurrentView = new MenuView{ DataContext = this };
     
     [RelayCommand]
-    private void AccessUsers() => CurrentView = new UsersAdminView{ DataContext = UsersVm };
-
+    private void AccessUsers(){
+        if (CurrentUser is null)
+        {
+            CurrentView = new LoginView();
+            return;
+        }
+        
+        UsersVm.ConfigureSession(_soapAuthClient, CurrentUser);
+        _ = UsersVm.LoadUsersAsync();
+        
+        CurrentView = CurrentUser.IsAdmin
+            ? new UsersAdminView { DataContext = UsersVm }
+            : new UsersView { DataContext = UsersVm };
+    }
+    
     [RelayCommand]
     private void AccessTransactions() => CurrentView = new TransactionsView();
-
+    
     [RelayCommand]
     private void AccessFruits() => CurrentView = new FruitsView{ DataContext = FruitsVm };
     
     [RelayCommand]
     private void AccessMail() => CurrentView = new MailView();
-
+    
     [RelayCommand]
     private async Task SendMail() {
         if (DraftMail == string.Empty || MemoryExtensions.IsWhiteSpace(DraftMail)) return;
         await MailSender.SendMessage(Email, DraftMail);
     }
-
+    
     [RelayCommand]
     private void Logout()
     {
         CurrentUser = null;
         Password = string.Empty;
         ErrorMessageEmail = string.Empty;
-        ErrorMessageEmail = string.Empty;
         UserEmail = string.Empty;
         Email = string.Empty;
         CurrentView = new LoginView();
-    }
 
+        UsersVm.ConfigureSession(null, null);
+        UsersVm.UsersList.Clear();
+    }
+    
     [RelayCommand]
     private void CloseApp()
     {
+        Logout();
+        
         try
         {
             if (!_cts.IsCancellationRequested)
                 _cts.Cancel();
         }
         catch (ObjectDisposedException) {}
-
+        
         try
         {
             WinShutdown.Exit();
@@ -171,6 +191,6 @@ public partial class MainViewModel : ViewModelBase
         {
             desktop.Shutdown();
         }
-            
+        
     }
 }

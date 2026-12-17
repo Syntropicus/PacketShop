@@ -3,7 +3,7 @@
              xmlns:vm="clr-namespace:Desktop.ViewModels"
              x:Class="Desktop.Views.UsersAdminView"
              x:DataType="vm:UsersViewModel">
-  <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="14">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16" RowSpacing="14">
     <Button Grid.Row="0"
             Content="Menú"
             HorizontalAlignment="Left"
@@ -33,7 +33,7 @@
           <Setter Property="Foreground" Value="{StaticResource RojoPastel}" />
           <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
-
+        
         <!-- Ejemplo de cómo cambiarle los colores a las celdas de la tabla -->
         <Style Selector="DataGridCell">
           <Setter Property="Foreground" Value="{StaticResource Blanco}" />
@@ -55,7 +55,7 @@
                         Command="{Binding $parent[DataGrid].((vm:UsersViewModel)DataContext).SwitchModificarCommand}"
                         CommandParameter="{Binding}" />
                 <Button Content="Inhabilitar"
-                        Command="{Binding $parent[DataGrid].((vm:UsersViewModel)DataContext).InhabilitarUsuarioCommand}"
+                        Command="{Binding $parent[DataGrid].((vm:UsersViewModel)DataContext).InhabilitateUserCommand}"
                         CommandParameter="{Binding}" />
               </StackPanel>
             </DataTemplate>
@@ -63,7 +63,7 @@
         </DataGridTemplateColumn>
       </DataGrid.Columns>
     </DataGrid>
-
+    
     <!-- Formulario inferior para añadir nuevo usuario -->
     <Border Grid.Row="2" Padding="12" CornerRadius="6" BorderThickness="1">
       <StackPanel Spacing="10">
@@ -75,18 +75,20 @@
         <UniformGrid Columns="4" Rows="1" ColumnSpacing="8">
           <TextBox PlaceholderText="Nombre de Usuario" Text="{Binding NombreHolder}" />
           <TextBox PlaceholderText="Correo electrónico" Text="{Binding CorreoHolder}" />
-          <TextBox PlaceholderText="Password" Text="{Binding PasswordHolder}" />
+          <TextBox PlaceholderText="Password" 
+                   PasswordChar="*"
+                   Text="{Binding PasswordHolder}" />
           <TextBox PlaceholderText="True/False" Text="{Binding AdminHolder}" />
         </UniformGrid>
 
         <Button Content="Añadir usuario"
                 HorizontalAlignment="Right"
-                Command="{Binding AñadirUsuarioCommand}"
+                Command="{Binding AddUserCommand}"
                 IsEnabled="{Binding !IsEditing}"
                 IsVisible="{Binding !IsEditing}"/>
         <Button Content="Añadir modificación"
                 HorizontalAlignment="Right"
-                Command="{Binding ModificarUsuarioCommand}"
+                Command="{Binding ModifyUserCommand}"
                 IsEnabled="{Binding IsEditing}"
                 IsVisible="{Binding IsEditing}"/>
         <Button Content="Cancelar"
@@ -96,6 +98,6 @@
                 IsVisible="{Binding IsEditing}"/>
       </StackPanel>
     </Border>
-
+    <TextBlock Grid.Row = '3' Text="{Binding StatusMessage}" TextWrapping="Wrap" />
   </Grid>
 </UserControl>

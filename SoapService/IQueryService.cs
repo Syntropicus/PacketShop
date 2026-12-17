@@ -1,6 +1,5 @@
 ﻿using CoreWCF;
 using SoapService.Contracts;
-using SoapService.Models;
 
 namespace SoapService;
 
@@ -11,11 +10,11 @@ public interface IQueryService
     Task<LoginResult> LoginAsync(string email, string password);
     
     [OperationContract]
-    Task<List<UserDto>> GetAllUsersAsync(int requestedUserId);
+    Task<List<UserDto>> GetAllUsersAsync(int requesterUserId);
 
     [OperationContract]
     Task<UserActionResult> CreateUserAsync(
-        int requestedUserId,
+        int requesterUserId,
         string email,
         string username,
         string password,
@@ -24,7 +23,7 @@ public interface IQueryService
 
     [OperationContract]
     Task<UserActionResult> UpdateUserAsync(
-        int requestedUserId,
+        int requesterUserId,
         int targetUserId,
         string email,
         string username,
@@ -35,7 +34,7 @@ public interface IQueryService
 
     [OperationContract]
     Task<UserActionResult> SetUserSuspendedAsync(
-        int requestedUserId,
+        int requesterUserId,
         int targetUserId,
         bool isSuspended
     );

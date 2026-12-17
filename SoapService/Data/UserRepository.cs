@@ -47,7 +47,7 @@ public sealed class UserRepository(string connectionString)
         );
     }
 
-    public async Task<User?> GetByIdAsync(int userid, CancellationToken cancellationToken = default)
+    public async Task<User?> GetByIdAsync(int userId, CancellationToken cancellationToken = default)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         cts.CancelAfter(TimeSpan.FromSeconds(15));
@@ -61,15 +61,15 @@ public sealed class UserRepository(string connectionString)
                                Suspendido,
                                Fecha_Creacion
                            FROM dbo.Usuarios
-                           WHERE Id_Usuario = @IdUsuario;
+                           WHERE Id_Usuario = @Id_Usuario;
                            """;
-        
+
         await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(cts.Token);
 
         await using var command = new SqlCommand(sql, connection);
-        command.Parameters.Add("@Id_Usuario", SqlDbType.Int).Value = userid;
-        
+        command.Parameters.Add("@Id_Usuario", SqlDbType.Int).Value = userId;
+
         await using SqlDataReader reader = await command.ExecuteReaderAsync(cts.Token);
         if (!await reader.ReadAsync(cts.Token))
             return null;
@@ -78,11 +78,10 @@ public sealed class UserRepository(string connectionString)
         {
             Id_Usuario = reader.GetInt32(0),
             Correo = reader.GetString(1),
-            PasswordHash = reader.GetString(2),
-            Usuario = reader.GetString(3),
-            Administrador = reader.GetBoolean(4),
-            Suspendido = reader.GetBoolean(5),
-            Fecha_Creacion = reader.GetDateTime(6)
+            Usuario = reader.GetString(2),
+            Administrador = reader.GetBoolean(3),
+            Suspendido = reader.GetBoolean(4),
+            Fecha_Creacion = reader.GetDateTime(5)
         };
     }
     
@@ -193,17 +192,17 @@ public sealed class UserRepository(string connectionString)
         await using var command = new SqlCommand(sql, connection);
         command.Parameters.Add("@Id_Usuario", SqlDbType.Int).Value = userId;
         command.Parameters.Add("@Correo", SqlDbType.NVarChar, 128).Value = email.Trim();
-        command.Parameters.Add("@usuario", SqlDbType.NVarChar, 50).Value = username.Trim();
+        command.Parameters.Add("@Usuario", SqlDbType.NVarChar, 50).Value = username.Trim();
         command.Parameters.Add("@Administrador", SqlDbType.Bit).Value = isAdmin;
         command.Parameters.Add("@Suspendido", SqlDbType.Bit).Value = isSuspended;
         
         if (!string.IsNullOrEmpty(newPasswordHash))
-            command.Parameters.Add("@PasswordHash", SqlDbType.VarChar, 356).Value = newPasswordHash;
+            command.Parameters.Add("@PasswordHash", SqlDbType.VarChar, 256).Value = newPasswordHash;
         
         int rowsAffected = await command.ExecuteNonQueryAsync(cts.Token);
         return rowsAffected > 0;
     }
-
+    
     public async Task<bool> SetSuspendedAsync(
         int userId,
         bool isSuspended,
@@ -215,7 +214,7 @@ public sealed class UserRepository(string connectionString)
 
         const string sql = """
                            UPDATE dbo.Usuarios
-                           SET Suspeminado = @Suspendido
+                           SET Suspendido = @Suspendido
                            WHERE Id_Usuario = @Id_Usuario;
                            """;
         
